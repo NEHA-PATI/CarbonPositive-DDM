@@ -1,0 +1,21 @@
+fastapi
+uvicorn[standard]
+celery[redis]
+redis
+pydantic
+python-multipart
+pillow
+opencv-python
+torch --index-url https://download.pytorch.org/whl/cpu
+torchvision
+scikit-learn
+xgboost
+shap
+ultralytics
+imagehash
+ipfshttpclient
+boto3
+pandas
+pymongo
+python-dotenv
+

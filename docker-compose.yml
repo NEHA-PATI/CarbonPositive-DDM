@@ -1,0 +1,39 @@
+services:
+  api:
+    build: .
+    volumes:
+      - ./src:/app/src
+      - ./uploads:/app/uploads
+    ports:
+      - "8000:8000"
+    depends_on:
+      - redis
+      - mongo
+    environment:  # Add this
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/1
+      MONGO_URI: mongodb://mongo:27017
+
+  worker:
+    build: .
+    command: ["celery", "-A", "workers.celery_app", "worker", "--loglevel=info"]
+    volumes:
+      - ./src:/app/src
+      - ./uploads:/app/uploads
+    depends_on:
+      - redis
+      - mongo
+    environment:  # Add this
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/1
+      MONGO_URI: mongodb://mongo:27017
+
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"
+
+  mongo:
+    image: mongo:6
+    ports:
+      - "27017:27017"
